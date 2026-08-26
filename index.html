@@ -2,103 +2,433 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f67">
 <link rel="manifest" href="/manifest.json">
-<title>Отпуска 2027</title>
+<title>График отпусков 2027</title>
+
 <style>
-:root{--blue:#173f67;--bg:#f3f6fa;--card:#fff;--text:#18232e;--muted:#687786;--green:#168044;--red:#b21d2b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:76px}
-header{background:var(--blue);color:#fff;padding:18px 16px calc(18px + env(safe-area-inset-top));position:sticky;top:0;z-index:5}header h1{margin:0;font-size:22px}header small{opacity:.8}
-main{max-width:900px;margin:auto;padding:14px}.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px #122a4012}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4f7fa;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px;margin-top:4px}
-input,select{width:100%;padding:12px;border:1px solid #d3dce5;border-radius:10px;background:#fff;font-size:15px;margin:5px 0}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px}.primary{background:#1769aa;color:#fff}.gray{background:#e9eef4}.danger{background:#ffe2e4;color:#a31a28}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.employee{padding:14px 0;border-bottom:1px solid #e6ebef}.employee:last-child{border-bottom:0}.name{font-weight:800;font-size:17px}.dates{color:var(--muted);font-size:13px;margin:5px 0 9px}.badge{display:inline-block;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:800}.ok{background:#daf4e1;color:var(--green)}.bad{background:#ffe0e2;color:var(--red)}.warn{background:#fff0c8;color:#805900}
-.months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.month{border-radius:11px;padding:12px 6px;text-align:center;font-size:13px;font-weight:700;border:1px solid #dce4eb}.free{background:#e1f6e7;color:#176d37}.blocked{background:#ffe3e4;color:#a51b26}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dbe3eb;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:10}nav button{background:transparent;color:#526273;padding:10px 4px;border-radius:0;font-size:12px}nav button.active{color:#1769aa;font-weight:800}
-.hidden{display:none!important}.login{max-width:420px;margin:60px auto}.hint{color:var(--muted);font-size:13px;line-height:1.45}
-@media(min-width:700px){.months{grid-template-columns:repeat(4,1fr)}}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f3f6fa;
+  color:#18232e;
+  font-family:Arial,system-ui,sans-serif;
+  padding-bottom:80px
+}
+
+header{
+  background:#173f67;
+  color:white;
+  padding:18px 16px;
+  position:sticky;
+  top:0;
+  z-index:10
+}
+
+header h1{
+  margin:0;
+  font-size:22px
+}
+
+header small{
+  opacity:.8
+}
+
+main{
+  max-width:900px;
+  margin:auto;
+  padding:14px
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07)
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  margin:5px 0 10px;
+  border:1px solid #d3dce5;
+  border-radius:10px;
+  font-size:15px;
+  background:white
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer
+}
+
+.primary{
+  background:#1769aa;
+  color:white
+}
+
+.gray{
+  background:#e9eef4
+}
+
+.danger{
+  background:#ffe2e4;
+  color:#a31a28
+}
+
+.hidden{
+  display:none!important
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+
+.employee{
+  padding:15px 0;
+  border-bottom:1px solid #e5e9ed
+}
+
+.employee:last-child{
+  border-bottom:0
+}
+
+.name{
+  font-weight:800;
+  font-size:17px
+}
+
+.history{
+  margin:8px 0;
+  color:#5d6c79;
+  line-height:1.6
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700
+}
+
+.ok{
+  background:#daf4e1;
+  color:#176d37
+}
+
+.warning{
+  background:#fff0c8;
+  color:#805900
+}
+
+.error{
+  background:#ffe0e2;
+  color:#a51b26
+}
+
+.edit{
+  background:#f5f7fa;
+  padding:12px;
+  border-radius:12px;
+  margin-top:10px
+}
+
+.months{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:12px
+}
+
+.month{
+  background:#f3f6f8;
+  border:1px solid #dce4eb;
+  border-radius:10px;
+  padding:12px 5px;
+  text-align:center;
+  font-size:13px
+}
+
+.month.selected{
+  background:#dff4e5;
+  border-color:#55ad6e;
+  color:#176d37;
+  font-weight:700
+}
+
+.month.blocked{
+  background:#ffe3e4;
+  border-color:#e28c94;
+  color:#a51b26
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px
+}
+
+.stat{
+  background:#f4f7fa;
+  border-radius:12px;
+  padding:12px;
+  font-size:13px
+}
+
+.stat b{
+  display:block;
+  font-size:22px;
+  margin-top:5px
+}
+
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:70px;
+  background:white;
+  border-top:1px solid #dbe3eb;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  z-index:20
+}
+
+nav button{
+  background:white;
+  color:#596a79;
+  border-radius:0;
+  font-size:12px
+}
+
+nav button.active{
+  color:#1769aa;
+  font-weight:800
+}
+
+.login{
+  max-width:420px;
+  margin:60px auto
+}
+
+.hint{
+  color:#687786;
+  font-size:13px;
+  line-height:1.5
+}
+
+.success{
+  color:#168044;
+  font-weight:700
+}
+
+.fail{
+  color:#b21d2b;
+  font-weight:700
+}
+
+@media(min-width:700px){
+  .months{
+    grid-template-columns:repeat(4,1fr)
+  }
+}
 </style>
 </head>
+
 <body>
-<header><h1>📅 Отпуска 2027</h1><small>Общий онлайн-график</small></header>
+
+<header>
+  <h1>📅 График отпусков</h1>
+  <small>Планирование отпусков сотрудников</small>
+</header>
 
 <section id="login" class="login card">
-<h2>Вход</h2>
-<input id="loginName" placeholder="Логин" autocomplete="username">
-<input id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password">
-<button class="primary" style="width:100%;margin-top:7px" onclick="login()">Войти</button>
-<p id="loginError" class="hint"></p>
+
+  <h2>Вход</h2>
+
+  <input
+    id="loginName"
+    placeholder="Логин"
+    autocomplete="username"
+  >
+
+  <input
+    id="loginPass"
+    type="password"
+    placeholder="Пароль"
+    autocomplete="current-password"
+  >
+
+  <button
+    class="primary"
+    style="width:100%"
+    onclick="login()"
+  >
+    Войти
+  </button>
+
+  <p id="loginError" class="hint"></p>
+
 </section>
 
 <main id="app" class="hidden">
+
+<!-- ГЛАВНАЯ -->
+
 <section id="home">
-<div class="card">
-<div class="stats"><div class="stat">Сотрудников<b id="count">0</b></div><div class="stat">Можно<b id="okCount">0</b></div><div class="stat">Нельзя<b id="badCount">0</b></div></div>
-</div>
-<div class="card">
-<h3>Быстрый поиск</h3><input id="search" placeholder="Введите ФИО..." oninput="renderEmployees()">
-</div>
-<div class="card"><h3>Последние сотрудники</h3><div id="homeList"></div></div>
+
+  <div class="card">
+
+    <h2>График отпусков</h2>
+
+    <div class="stats">
+
+      <div class="stat">
+        Сотрудников
+        <b id="count">0</b>
+      </div>
+
+      <div class="stat">
+        История заполнена
+        <b id="filled">0</b>
+      </div>
+
+      <div class="stat">
+        Не заполнено
+        <b id="notFilled">0</b>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>🔎 Поиск</h3>
+
+    <input
+      id="search"
+      placeholder="Введите ФИО сотрудника"
+      oninput="renderEmployees()"
+    >
+
+  </div>
+
+  <div class="card">
+
+    <h3>👥 Сотрудники</h3>
+
+    <div id="homeList"></div>
+
+  </div>
+
 </section>
+
+
+<!-- СОТРУДНИКИ -->
 
 <section id="employees" class="hidden">
-<div class="card">
-<h3>Сотрудники</h3>
-<div id="adminAdd" class="hidden">
-<input id="newName" placeholder="ФИО">
-<div class="row"><input id="new25" type="date" min="2025-01-01" max="2025-12-31"><input id="new26" type="date" min="2026-01-01" max="2026-12-31"></div>
-<input id="new27" type="date" min="2027-01-01" max="2027-12-31">
-<button class="primary" onclick="addEmployee()">＋ Добавить</button>
-<hr>
-</div>
-<div id="employeeList"></div>
-</div>
+
+  <div class="card">
+
+    <h2>👥 Сотрудники</h2>
+
+    <div id="adminPanel" class="hidden">
+
+      <h3>Добавить сотрудника</h3>
+
+      <input
+        id="newName"
+        placeholder="ФИО сотрудника"
+      >
+
+      <label>Отпуск в 2025 году</label>
+
+      <select id="new2025">
+        <option value="">Не указан</option>
+      </select>
+
+      <label>Отпуск в 2026 году</label>
+
+      <select id="new2026">
+        <option value="">Не указан</option>
+      </select>
+
+      <label>Планируемый отпуск в 2027 году</label>
+
+      <select id="new2027">
+        <option value="">Не указан</option>
+      </select>
+
+      <button
+        class="primary"
+        onclick="addEmployee()"
+      >
+        ＋ Добавить сотрудника
+      </button>
+
+      <hr>
+
+    </div>
+
+    <div id="employeeList"></div>
+
+  </div>
+
 </section>
+
+
+<!-- ГРАФИК 2027 -->
 
 <section id="schedule" class="hidden">
-<div class="card">
-<h3>Проверка графика</h3>
-<select id="person" onchange="renderCalendar()"><option value="">Выберите сотрудника</option></select>
-<div id="calendar"></div>
-</div>
+
+  <div class="card">
+
+    <h2>📅 График 2027</h2>
+
+    <select
+      id="employeeSelect"
+      onchange="showSchedule()"
+    >
+      <option value="">Выберите сотрудника</option>
+    </select>
+
+    <div id="scheduleResult"></div>
+
+  </div>
+
 </section>
+
+
+<!-- ПРОФИЛЬ -->
 
 <section id="profile" class="hidden">
-<div class="card"><h3>Профиль</h3><p id="profileText"></p><button class="danger" onclick="logout()">Выйти</button></div>
-<div class="card"><h3>Правило системы</h3><p class="hint">От даты начала отпуска 2025 до даты начала отпуска 2027 должно пройти минимум 10 полных месяцев. То же правило применяется к 2026 → 2027. Кроме того, месяц отпуска 2027 не должен совпадать с месяцем отпуска 2025 или 2026.</p></div>
-</section>
-</main>
 
-<nav id="nav" class="hidden">
-<button onclick="tab('home',this)" class="active">🏠<br>Главная</button>
-<button onclick="tab('employees',this)">👥<br>Сотрудники</button>
-<button onclick="tab('schedule',this)">📅<br>График</button>
-<button onclick="tab('profile',this)">👤<br>Профиль</button>
-</nav>
+  <div class="card">
 
-<script>
-let token=localStorage.getItem("otpusk_token"), me=null, employees=[];
-const api=(url,opt={})=>fetch(url,{...opt,headers:{...(opt.headers||{}),...(token?{Authorization:"Bearer "+token}:{}),"Content-Type":"application/json"}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||"Ошибка");return j});
-function login(){api("/api/login",{method:"POST",body:JSON.stringify({username:loginName.value,password:loginPass.value})}).then(x=>{token=x.token;localStorage.setItem("otpusk_token",token);start()}).catch(e=>loginError.textContent=e.message)}
-function start(){api("/api/me").then(x=>{me=x;login.classList.add("hidden");app.classList.remove("hidden");nav.classList.remove("hidden");profileText.textContent=x.username+" • "+x.role;if(x.role==="admin")adminAdd.classList.remove("hidden");load()}).catch(()=>{})}
-function load(){api("/api/employees").then(x=>{employees=x;renderAll()}).catch(e=>alert(e.message))}
-function renderAll(){count.textContent=employees.length;okCount.textContent=employees.filter(x=>x.check.state==="ok").length;badCount.textContent=employees.filter(x=>x.check.state==="bad").length;renderEmployees();renderSelect();renderCalendar()}
-function renderEmployees(){
- const q=(search.value||"").toLowerCase(), list=employees.filter(x=>x.name.toLowerCase().includes(q));
- const html=list.map(x=>employeeCard(x)).join("")||'<p class="hint">Ничего не найдено.</p>';
- employeeList.innerHTML=html; homeList.innerHTML=list.slice(0,5).map(x=>employeeCard(x)).join("")||'<p class="hint">Нет сотрудников.</p>';
-}
-function employeeCard(x){let c=x.check;return `<div class="employee"><div class="name">${esc(x.name)}</div><div class="dates">2025: ${x.d2025||"—"} · 2026: ${x.d2026||"—"} · 2027: ${x.d2027||"—"}</div><span class="badge ${c.state==="ok"?"ok":c.state==="bad"?"bad":"warn"}">${c.state==="ok"?"МОЖНО":c.state==="bad"?"НЕЛЬЗЯ":"НЕ ЗАПОЛНЕНО"}</span> <span class="hint">${esc(c.reason)}</span>${me?.role==="admin"?`<br><button class="danger" style="margin-top:8px" onclick="delEmployee(${x.id})">Удалить</button>`:""}</div>`}
-function renderSelect(){person.innerHTML='<option value="">Выберите сотрудника</option>'+employees.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}
-function renderCalendar(){const x=employees.find(e=>e.id==person.value);if(!x){calendar.innerHTML="";return}const names=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];calendar.innerHTML='<div class="months">'+names.map((n,i)=>{const d=`2027-${String(i+1).padStart(2,"0")}-01`;const c=checkLocal({...x,d2027:d});return `<div class="month ${c.state==="ok"?"free":"blocked"}">${n}<br><small>${c.state==="ok"?"МОЖНО":c.reason}</small></div>`}).join("")+'</div>'}
-function checkLocal(x){if(!x.d2025||!x.d2026||!x.d2027)return{state:"bad",reason:"Нет даты"};let a=new Date(x.d2025),b=new Date(x.d2026),c=new Date(x.d2027);let m1=(c.getFullYear()-a.getFullYear())*12+c.getMonth()-a.getMonth()-(c.getDate()<a.getDate());let m2=(c.getFullYear()-b.getFullYear())*12+c.getMonth()-b.getMonth()-(c.getDate()<b.getDate());let r=[];if(m1<10)r.push("2025 < 10 мес.");if(m2<10)r.push("2026 < 10 мес.");if(a.getMonth()==c.getMonth())r.push("месяц 2025");if(b.getMonth()==c.getMonth())r.push("месяц 2026");return{state:r.length?"bad":"ok",reason:r.join(", ")||"Разрешено"}}
-function addEmployee(){api("/api/employees",{method:"POST",body:JSON.stringify({name:newName.value,d2025:new25.value,d2026:new26.value,d2027:new27.value})}).then(()=>{newName.value=new25.value=new26.value=new27.value="";load()}).catch(e=>alert(e.message))}
-function delEmployee(id){if(confirm("Удалить сотрудника?"))api("/api/employees/"+id,{method:"DELETE"}).then(load).catch(e=>alert(e.message))}
-function tab(id,btn){["home","employees","schedule","profile"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}
-function logout(){localStorage.removeItem("otpusk_token");location.reload()}
-function esc(v){return String(v||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
-if(token)start();
-</script>
-</body></html>
+    <h2>👤 Профиль</h2>
+
+    <p id="profileInfo"></p>
+
+    <button
+      class="danger"
+      onclick="logout()"
+    >
+      Выйти
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>ℹ
