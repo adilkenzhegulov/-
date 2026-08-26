@@ -1,0 +1,8 @@
+{
+  "name": "График отпусков 2027",
+  "short_name": "Отпуска 2027",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#173f67"
+}
